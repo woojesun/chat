@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>익명 채팅</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 방 목록 화면 -->
+  <div id="lobby" class="screen">
+    <div class="lobby-container">
+      <h1>💬 익명 채팅</h1>
+      <div class="nickname-row">
+        <input id="nicknameInput" type="text" placeholder="닉네임 입력" maxlength="12" />
+      </div>
+      <div class="room-header">
+        <span>채팅방 목록</span>
+        <button id="createRoomBtn">+ 방 만들기</button>
+      </div>
+      <ul id="roomList" class="room-list">
+        <li class="empty">열린 채팅방이 없습니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 방 만들기 모달 -->
+  <div id="createModal" class="modal-overlay hidden">
+    <div class="modal">
+      <h2>방 만들기</h2>
+      <input id="newRoomName" type="text" placeholder="방 이름" maxlength="20" />
+      <label class="password-toggle">
+        <input type="checkbox" id="usePassword" /> 비밀번호 사용
+      </label>
+      <input id="newRoomPassword" type="password" placeholder="비밀번호" class="hidden" />
+      <div class="modal-btns">
+        <button id="cancelCreate">취소</button>
+        <button id="confirmCreate">만들기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 비밀번호 입력 모달 -->
+  <div id="passwordModal" class="modal-overlay hidden">
+    <div class="modal">
+      <h2>🔒 비밀번호 입력</h2>
+      <input id="passwordInput" type="password" placeholder="비밀번호" />
+      <div class="modal-btns">
+        <button id="cancelPassword">취소</button>
+        <button id="confirmPassword">입장</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 채팅 화면 -->
+  <div id="chatRoom" class="screen hidden">
+    <div class="chat-layout">
+      <div class="chat-main">
+        <div class="chat-header">
+          <span id="roomTitle"></span>
+          <button id="leaveBtn">나가기</button>
+        </div>
+        <ul id="messageList" class="message-list"></ul>
+        <div class="chat-input-row">
+          <input id="messageInput" type="text" placeholder="메시지 입력..." maxlength="300" />
+          <button id="sendBtn">전송</button>
+        </div>
+      </div>
+      <div class="chat-sidebar">
+        <div class="sidebar-title">접속자</div>
+        <ul id="userList" class="user-list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
